@@ -1,0 +1,42 @@
+<main>
+  <h1>Apollo → Affinity Recruiting Pipeline</h1>
+  <p>Run an internal prospect search, export files, and auto-push all eligible contacts to your fixed Affinity list.</p>
+
+  <form [formGroup]="form" (ngSubmit)="runPipeline()">
+    <label>
+      Keywords
+      <input formControlName="keywords" placeholder="e.g. AI, sourcing" />
+    </label>
+
+    <label>
+      Titles (comma separated)
+      <input formControlName="titles" />
+    </label>
+
+    <label>
+      Locations (comma separated)
+      <input formControlName="locations" />
+    </label>
+
+    <label>
+      Max contacts
+      <input type="number" formControlName="limit" />
+    </label>
+
+    <button type="submit" [disabled]="loading">{{ loading ? 'Running…' : 'Run Pipeline' }}</button>
+  </form>
+
+  <section *ngIf="error" class="error">{{ error }}</section>
+
+  <section *ngIf="result" class="result">
+    <h2>Run Complete</h2>
+    <p>Raw contacts: {{ result.inputCount }}</p>
+    <p>Eligible + deduped (Email OR LinkedIn): {{ result.eligibleCount }}</p>
+    <p>Pushed to Affinity list {{ result.affinity.listId }}: {{ result.affinity.pushed }}</p>
+    <p>
+      <a [href]="result.files.csv">Download CSV</a>
+      |
+      <a [href]="result.files.xlsx">Download Excel</a>
+    </p>
+  </section>
+</main>
